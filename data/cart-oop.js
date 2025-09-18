@@ -93,6 +93,7 @@ const businessCart = Cart('cart-bussiness');
 
 cart.loadFromStorage();
 
+
 businessCart.loadFromStorage();
 
 console.log(cart)
