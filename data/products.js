@@ -1,24 +1,24 @@
-import {formatCurrency} from '../scripts/utils/money.js'
+import { formatCurrency } from "../scripts/utils/money.js";
 
-export function getProduct(productId){
-   let matchingProduct;
+export function getProduct(productId) {
+  let matchingProduct;
 
-    products.forEach((product)=>{
-        if(product.id === productId){
+  products.forEach((product) => {
+    if (product.id === productId) {
       matchingProduct = product;
     }
-    });
-    return matchingProduct;
+  });
+  return matchingProduct;
 }
 
-class Product{
+class Product {
   id;
   image;
   name;
   rating;
   priceCents;
 
-  constructor(productDetails){
+  constructor(productDetails) {
     this.id = productDetails.id;
     this.image = productDetails.image;
     this.name = productDetails.name;
@@ -26,15 +26,15 @@ class Product{
     this.priceCents = productDetails.priceCents;
   }
 
-  getStarsUrl(){
-   return `images/ratings/rating-${this.rating.stars * 10}.png`
+  getStarsUrl() {
+    return `images/ratings/rating-${this.rating.stars * 10}.png`;
   }
 
-  getPrice(){
-    return `$${formatCurrency(this.priceCents)}`
+  getPrice() {
+    return `$${formatCurrency(this.priceCents)}`;
   }
 
-  extraInfoHTML(){
+  extraInfoHTML() {
     return "";
   }
 }
@@ -42,18 +42,18 @@ class Product{
 class Clothing extends Product {
   sizeChartLink;
 
-  constructor(productDetails){
+  constructor(productDetails) {
     super(productDetails);
     this.sizeChartLink = productDetails.sizeChartLink;
   }
 
-  extraInfoHTML(){
+  extraInfoHTML() {
     return `
     <a href = "${this.sizeChartLink}" target = "_blank">
       Size Chart
     </a>
 
-    `
+    `;
   }
 }
 /*
@@ -89,26 +89,52 @@ object3.method();
 */
 
 export let products = [];
-export function loadProducts(fun){
- const xhr = new XMLHttpRequest();
+export function loadProductsFetch() {
+  // It does the GET request and it is lot easier to understand than the XMLhttpRequest and it uses PROMISES
+  const promise = fetch("https://supersimplebackend.dev/products")
+    .then((response) => {
+      console.log(response);
+      // We use .json() method to get the data attached to the url and it is also asynchronus
 
- xhr.addEventListener('load', ()=>{
-  products = JSON.parse(xhr.response).map((productDetails)=>{
-    if(productDetails.type === "clothing"){
-      return new Clothing(productDetails);
-    }
-  return new Product(productDetails);
-  });
-  console.log("Load Products")
+      return response.json();
+    })
+    .then((productsData) => {
+      products = productsData.map((productDetails) => {
+        if (productDetails.type === "clothing") {
+          return new Clothing(productDetails);
+        }
+        return new Product(productDetails);
+      });
+      console.log("load Products");
+    });
 
-  fun();
- });
-
- xhr.open('GET', 'https://supersimplebackend.dev/products');
- xhr.send();
-
+  return promise;
 }
+/*
+loadProductsFetch().then(() => {
+  console.log("Next Step");
+});
+*/
 
+
+export function loadProducts(fun) {
+  const xhr = new XMLHttpRequest();
+
+  xhr.addEventListener("load", () => {
+    products = JSON.parse(xhr.response).map((productDetails) => {
+      if (productDetails.type === "clothing") {
+        return new Clothing(productDetails);
+      }
+      return new Product(productDetails);
+    });
+    console.log("Load Products");
+
+    fun();
+  });
+
+  xhr.open("GET", "https://supersimplebackend.dev/products");
+  xhr.send();
+}
 
 /*
 export const products = [

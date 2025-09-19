@@ -1,13 +1,13 @@
 import { renderOrderSummary } from "../../scripts/checkout/orderSummary.js";
 import { loadFromStorage, cart } from "../../data/cart.js";
-import { loadProducts } from "../../data/products.js";
+import { loadProducts, loadProductsFetch } from "../../data/products.js";
 
 describe('test suite: renderOrderSummary', ()=>{
   beforeAll((done)=>{ // here we are passing it done function and we will call it when we have loaded all or necessary  files
-    loadProducts(() => {
-        done();
-    });
-    
+    loadProductsFetch().then(() =>{
+      done()
+    })
+  
   })
 
   it('displays the cart', ()=>{
@@ -42,6 +42,7 @@ describe('test suite: renderOrderSummary', ()=>{
   it('removes a product', ()=>{
     spyOn(localStorage, 'setItem');
     document.querySelector('.js-test-container').innerHTML = `
+    <div class="js-checkout-quantity"></div>
     <div class="js-order-summary"></div>
     <div class="js-payment-summary"></div>
     `;
