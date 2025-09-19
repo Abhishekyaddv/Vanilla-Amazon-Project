@@ -89,7 +89,6 @@ object3.method();
 */
 
 export let products = [];
-
 export function loadProducts(fun){
  const xhr = new XMLHttpRequest();
 
@@ -102,9 +101,8 @@ export function loadProducts(fun){
   });
   console.log("Load Products")
 
-  fun()
- })
-
+  fun();
+ });
 
  xhr.open('GET', 'https://supersimplebackend.dev/products');
  xhr.send();
