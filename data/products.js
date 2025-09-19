@@ -93,7 +93,7 @@ export function loadProductsFetch() {
   // It does the GET request and it is lot easier to understand than the XMLhttpRequest and it uses PROMISES
   const promise = fetch("https://supersimplebackend.dev/products")
     .then((response) => {
-      console.log(response);
+      // console.log(response);
       // We use .json() method to get the data attached to the url and it is also asynchronus
 
       return response.json();
@@ -127,7 +127,7 @@ export function loadProducts(fun) {
       }
       return new Product(productDetails);
     });
-    console.log("Load Products");
+    // console.log("Load Products");
 
     fun();
   });

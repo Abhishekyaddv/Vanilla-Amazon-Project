@@ -6,6 +6,23 @@ import { loadCart } from "../data/cart.js";
 // import '../data/cart-class.js';
 // import '../data/backend-practice.js';
 
+ async function loadPage(){
+  await loadProductsFetch()
+
+ const value =   await new Promise((resolve) => {
+    loadCart(() => {
+      resolve("value2");
+    });
+  })
+
+  renderOrderSummary();
+  renderPaymentSummary();
+  updateCartQuantity();
+
+}
+loadPage()
+
+/*
 Promise.all([  // In Promise.all we give arrays of promises to run them together
   loadProductsFetch(),
   new Promise((resolve) => {
@@ -13,12 +30,15 @@ Promise.all([  // In Promise.all we give arrays of promises to run them together
       resolve("value2");
     });
   })
+
 ]).then((values) => {
   console.log(values)
   renderOrderSummary();
   renderPaymentSummary();
   updateCartQuantity();
 });
+*/
+
 
 /*
 new Promise((resolve) => {
