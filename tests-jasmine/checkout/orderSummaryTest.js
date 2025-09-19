@@ -1,7 +1,14 @@
 import { renderOrderSummary } from "../../scripts/checkout/orderSummary.js";
 import { loadFromStorage, cart } from "../../data/cart.js";
+import { loadProducts } from "../../data/products.js";
 
 describe('test suite: renderOrderSummary', ()=>{
+  beforeAll((done)=>{ // here we are passing it done function and we will call it when we have loaded all or necessary  files
+    loadProducts(() => {
+        done();
+    });
+    
+  })
 
   it('displays the cart', ()=>{
     document.querySelector('.js-test-container').innerHTML = `
