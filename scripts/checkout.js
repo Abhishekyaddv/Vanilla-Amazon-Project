@@ -7,14 +7,23 @@ import { loadCart } from "../data/cart.js";
 // import '../data/backend-practice.js';
 
  async function loadPage(){
-  await loadProductsFetch()
+  try{
+   // throw 'Error1'
 
- const value =   await new Promise((resolve) => {
+     await loadProductsFetch()
+
+ const value =   await new Promise((resolve, reject) => {
+  // throw 'Error2'
     loadCart(() => {
-      resolve("value2");
+     // reject('Error 3')
+      resolve("value3");
     });
   })
 
+  } catch (error){
+    console.log("Unxpected Error. Please try again later")
+  }
+ 
   renderOrderSummary();
   renderPaymentSummary();
   updateCartQuantity();
