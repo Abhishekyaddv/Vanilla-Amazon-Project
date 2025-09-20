@@ -2,6 +2,9 @@ import { getOrders, orders } from "./orders.js";
 import { loadProducts, loadProductsFetch, products } from './products.js'; 
 // import { formatCurrency } from "../scripts/utils/money.js";
 import dayjs from 'https://unpkg.com/supersimpledev@8.5.0/dayjs/esm/index.js';
+import { renderCartLogoQuantity } from '../scripts/utils/calculateCartQuantityLogo.js';
+
+renderCartLogoQuantity();
 const urlParams = new URLSearchParams(window.location.search);
 const orderId = urlParams.get('orderId');
 const productId = urlParams.get('productId');
