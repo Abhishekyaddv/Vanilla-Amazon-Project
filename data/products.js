@@ -11,7 +11,7 @@ export function getProduct(productId) {
   return matchingProduct;
 }
 
-class Product {
+export class Product {
   id;
   image;
   name;
@@ -105,7 +105,7 @@ export function loadProductsFetch() {
         }
         return new Product(productDetails);
       });
-      console.log("load Products");
+      // console.log("load Products");
     }).catch((error) =>{
       console.log("Unxpected Error. Please try again later")
     });
